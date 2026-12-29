@@ -196,6 +196,14 @@ p { margin: 0; max-inline-size: 65ch; }
 .facts li { padding: var(--s1) var(--s3); border-radius: var(--r-full); border: 1px solid var(--outline); color: var(--on-surface-variant); font-size: 14px; line-height: 20px; }
 .empty { padding: var(--s5); border-radius: var(--r-l); border: 1px dashed var(--outline); color: var(--on-surface-variant); text-align: center; max-inline-size: none; }
 
+/* Company work: three text cards, one column on phones, three on wide screens. */
+.jobs { list-style: none; margin: 0; margin-block-start: var(--slide-gap); padding: 0; display: grid; gap: var(--s4); }
+.jobs li { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5);
+  background: var(--surface-lowest); border: 1px solid var(--soft-edge); border-radius: var(--r-l); box-shadow: var(--shadow-soft); }
+.jobs .tools { margin-block-start: auto; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+@media (min-width: 900px) { .jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.nowrap { white-space: nowrap; }
+
 .about p + p { margin-top: calc(var(--slide-gap) + var(--s4)); }
 .timeline { list-style: none; margin: 0; margin-block-start: var(--slide-gap); padding: 0; display: grid; gap: var(--s5); }
 .timeline li { display: grid; gap: var(--s1); }

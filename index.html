@@ -40,7 +40,7 @@
 <main class="deck" id="deck" aria-label="Sections. Scroll, swipe sideways, use the arrow keys or the dots">
   <section class="slide hero" id="intro" aria-labelledby="hi" data-name="Intro">
     <div class="wrap slide-in">
-      <h1 id="hi" tabindex="-1" class="reveal" style="--i:0">I'm Arnold, a full-stack developer. I build simple, fast web apps and websites.</h1>
+      <h1 id="hi" tabindex="-1" class="reveal" style="--i:0">I'm Arnold, a <span class="nowrap">full-stack</span> developer. I build simple, fast web apps and websites.</h1>
       <p class="lead reveal" style="--i:1">I have 2 years of experience as an in-house developer. I care about pages that load fast, read clearly and work well on a phone.</p>
       <div class="actions reveal" style="--i:2">
         <a class="btn filled" href="#work">See my work</a>
@@ -70,6 +70,18 @@
         </div>
       </article>
       <p class="empty reveal" style="--i:2">More projects are coming soon.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="company" aria-labelledby="company-h" data-name="Company work">
+    <div class="wrap slide-in">
+      <h2 id="company-h" tabindex="-1" class="reveal" style="--i:0">Company work</h2>
+      <ul class="jobs reveal" style="--i:1">
+        <li><h3>Cash management system</h3><p>Adapted an existing system to a company's own process as the only developer. I ran the project meetings, added enhancements, fixed bugs, and now maintain it.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></li>
+        <li><h3>Government sales system</h3><p>Started this system, then finished it with a senior developer. I built the user interface and part of the backend.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></li>
+        <li><h3>Fuel promo module</h3><p>Built a module that Sales and Marketing use to register promos and allocate promo prices.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></li>
+      </ul>
+      <p class="muted reveal" style="--i:2">Company work, so screens are not shown.</p>
     </div>
   </section>
 
@@ -108,9 +120,10 @@
     <ol>
       <li><a href="#intro" aria-label="Go to slide 1, Intro"></a></li>
       <li><a href="#work" aria-label="Go to slide 2, Work"></a></li>
-      <li><a href="#about" aria-label="Go to slide 3, About"></a></li>
-      <li><a href="#experience" aria-label="Go to slide 4, Experience"></a></li>
-      <li><a href="#contact" aria-label="Go to slide 5, Contact"></a></li>
+      <li><a href="#company" aria-label="Go to slide 3, Company work"></a></li>
+      <li><a href="#about" aria-label="Go to slide 4, About"></a></li>
+      <li><a href="#experience" aria-label="Go to slide 5, Experience"></a></li>
+      <li><a href="#contact" aria-label="Go to slide 6, Contact"></a></li>
     </ol>
   </nav>
 </div>
