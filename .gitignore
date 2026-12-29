@@ -1,0 +1,9 @@
+# Private planning notes and local settings
+.team/
+.claude/
+
+# Old Mochi chat files, not used by the page
+chat.js
+pet.js
+profile.js
+m3.css

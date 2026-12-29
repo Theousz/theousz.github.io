@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arnold L. Baraga · Web developer</title>
+  <meta name="description" content="Portfolio of a web developer who builds simple, fast websites for small businesses in the Philippines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+  <!-- Old pixel files stay linked: the pixel kit (cursor, sound, particles, secrets) still uses them. deck.css loads last so the deck wins. -->
+  <link rel="stylesheet" href="assets/pixel-kit.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<script>
+// First script: 'js' + 'reveal-on'. Failsafe: if deck.js never sets window.revealReady, show every block after 2.5s.
+(function () {
+  var r = document.documentElement;
+  r.classList.add('js', 'reveal-on');
+  setTimeout(function () { if (!window.revealReady) r.classList.remove('reveal-on'); }, 2500);
+})();
+</script>
+
+<!-- Header removed 2026-12-20: only the theme button shows. Hidden stubs keep page.js/deck.js lookups working. -->
+<div class="theme-fab">
+  <button class="theme-btn" type="button" id="themeBtn" data-mode="dark" aria-label="Theme: dark. Change theme">
+    <svg class="ti" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="ti-system"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></g>
+      <g class="ti-light"><circle cx="12" cy="12" r="4"/><g class="ti-rays"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></g>
+      <g class="ti-dark"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></g>
+    </svg>
+  </button>
+</div>
+<a id="logo" hidden></a>
+<button id="menuBtn" type="button" hidden aria-expanded="false" aria-controls="phoneMenu"></button>
+<nav id="phoneMenu" class="sheet" hidden><ul></ul></nav>
+
+<main class="deck" id="deck" aria-label="Sections. Scroll, swipe sideways, use the arrow keys or the dots">
+  <section class="slide hero" id="intro" aria-labelledby="hi" data-name="Intro">
+    <div class="wrap slide-in">
+      <h1 id="hi" tabindex="-1" class="reveal" style="--i:0">I'm Arnold L. Baraga. I build simple, fast websites for small businesses.</h1>
+      <p class="lead reveal" style="--i:1">Web developer in the Philippines. One page that shows your menu, your hours and a way to message you: that is usually all a small shop needs.</p>
+      <div class="actions reveal" style="--i:2">
+        <a class="btn filled" href="#contact">Work with me</a>
+        <a class="btn outlined" href="demo/carinderia/index.html">See the demo site</a>
+      </div>
+      <div class="hero-meta reveal" style="--i:3">
+        <span class="status">Open to work</span>
+        <span>Based in the Philippines</span>
+      </div>
+      <a class="next-hint reveal" style="--i:4" href="#work"><span class="hint-text"><span class="h-mouse">Scroll or use the dots</span><span class="h-touch">Swipe</span> to see my work</span> <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="slide" id="work" aria-labelledby="work-h" data-name="Work">
+    <div class="wrap slide-in">
+      <h2 id="work-h" tabindex="-1" class="reveal" style="--i:0">Work</h2>
+      <article class="feature reveal" style="--i:1">
+        <div class="shot" aria-hidden="true">
+          <div class="row"><i style="inline-size:12px"></i><i style="inline-size:12px"></i><i style="inline-size:40%"></i></div>
+          <div class="page"><img src="assets/demo-carinderia.jpg" alt="" width="1366" height="645" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="feature-body">
+          <span class="badge">Demo site</span>
+          <h3>Kainan sa Kanto: carinderia one-page site with menu, hours, map and a Messenger order button</h3>
+          <p class="muted">A made-up carinderia, built phone-first so you can picture your own shop online.</p>
+          <ul class="facts" aria-label="What it has"><li>Menu</li><li>Opening hours</li><li>Map</li><li>Messenger order</li></ul>
+          <div class="actions"><a class="btn tonal" href="demo/carinderia/index.html">Open the demo</a></div>
+        </div>
+      </article>
+      <p class="empty reveal" style="--i:2">More demo sites are coming soon.</p>
+    </div>
+  </section>
+
+  <section class="slide about" id="about" aria-labelledby="about-h" data-name="About">
+    <div class="wrap slide-in">
+      <h2 id="about-h" tabindex="-1" class="reveal" style="--i:0">About</h2>
+      <p class="reveal" style="--i:1">I'm a web developer who builds simple, fast websites for small businesses in the Philippines.</p>
+      <p class="muted reveal" style="--i:2">I work as a full-stack developer inside a company. I also use AI tools, especially Claude, in my work.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="experience" aria-labelledby="exp-h" data-name="Experience">
+    <div class="wrap slide-in">
+      <h2 id="exp-h" tabindex="-1" class="reveal" style="--i:0">Experience</h2>
+      <ol class="timeline reveal" style="--i:1">
+        <li><span class="what">Full-stack developer (in-house)</span><span class="when">2 years</span></li>
+      </ol>
+      <h3 class="reveal" style="--i:2; margin-top:var(--s5)">Skills</h3>
+      <p class="muted reveal" style="--i:3">Full-stack development · AI engineering with the Ollama API (local) · Using AI tools, especially Claude</p>
+    </div>
+  </section>
+
+  <section class="slide" id="hire" aria-labelledby="hire-h" data-name="Work with me">
+    <div class="wrap slide-in">
+      <div class="hire reveal" style="--i:0">
+        <div>
+          <h2 id="hire-h" tabindex="-1" style="margin-bottom:var(--s3)">Need a website for your business?</h2>
+          <p>Three packages: Starter, Business and Monthly care. Message me and I will help you pick the right one.</p>
+        </div>
+        <a class="btn filled" href="#contact">Message me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="contact" aria-labelledby="contact-h" data-name="Contact">
+    <div class="wrap slide-in">
+      <h2 id="contact-h" tabindex="-1" class="reveal" style="--i:0">Contact</h2>
+      <ul class="contact">
+        <li class="reveal" style="--i:1"><span class="k">Email</span><span><a href="mailto:arnoldbaraga.prsnl04@gmail.com">arnoldbaraga.prsnl04@gmail.com</a></span></li>
+        <li class="reveal" style="--i:2"><span class="k">LinkedIn</span><span><a href="https://www.linkedin.com/in/arnoldbaraga/" target="_blank" rel="noopener noreferrer">linkedin.com/in/arnoldbaraga<span class="vh"> (opens in a new tab)</span></a></span></li>
+      </ul>
+      <footer class="foot reveal" style="--i:3">
+        <span>Built by hand with HTML and CSS.</span>
+        <span class="secrets">Psst... this page has secrets.<span hidden>Found <strong id="found">0</strong>/5</span></span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="ctrl" role="group" aria-label="Slide controls">
+  <nav class="dots" aria-label="Slides">
+    <ol>
+      <li><a href="#intro" aria-label="Go to slide 1, Intro"></a></li>
+      <li><a href="#work" aria-label="Go to slide 2, Work"></a></li>
+      <li><a href="#about" aria-label="Go to slide 3, About"></a></li>
+      <li><a href="#experience" aria-label="Go to slide 4, Experience"></a></li>
+      <li><a href="#hire" aria-label="Go to slide 5, Work with me"></a></li>
+      <li><a href="#contact" aria-label="Go to slide 6, Contact"></a></li>
+    </ol>
+  </nav>
+</div>
+<p class="vh" id="live" aria-live="polite"></p>
+
+<!-- Hooks page.js still looks up (#nav, #menu-btn) from the old pixel layout. Hidden and empty, so page.js runs
+     without errors and the secrets counter keeps working. Remove in F4 when page.js is reworked. -->
+<div id="nav" hidden></div>
+<button id="menu-btn" type="button" hidden tabindex="-1"></button>
+
+<script src="assets/pixel-icons.js"></script>
+<script src="assets/pixel-kit.js"></script>
+<script src="sound.js"></script>
+<script src="cursor.js"></script>
+<script src="page.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

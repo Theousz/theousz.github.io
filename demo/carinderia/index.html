@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kainan sa Kanto · Demo site</title>
+  <meta name="description" content="Demo site: a made-up carinderia one-page site with a menu, hours, a map and a Messenger order button.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-flag">
+    <span><strong>Demo site</strong> · not a real business</span>
+    <a href="../../index.html">Back to portfolio</a>
+  </div>
+
+  <header class="appbar">
+    <p class="title">Kainan sa Kanto</p>
+    <nav aria-label="Page sections">
+      <a href="#menu">Menu</a>
+      <a href="#hours">Hours</a>
+      <a href="#map">Find us</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <img src="img/hero.jpg" width="1200" height="800" alt="A plate of pork adobo with boiled eggs, served with rice and fresh vegetables">
+    </div>
+
+    <div class="wrap">
+      <div class="lead">
+        <h1 style="margin:0 0 8px;font:400 28px/36px var(--font)">Lutong bahay, every day</h1>
+        <p>Home-style Filipino viands, rice included.</p>
+      </div>
+      <div class="cta"><a class="btn filled" href="https://m.me/">Order on Messenger</a></div>
+    </div>
+
+    <div class="body">
+      <section id="menu" aria-label="Menu">
+        <h2>Menu</h2>
+        <p class="sub">Prices in PHP, with 1 cup of rice. All dishes and prices are ILLUSTRATIVE (made up for this demo).</p>
+        <div class="cat">Ulam</div>
+        <ul class="list">
+          <li><span class="name">Pork adobo<small>Soy, vinegar, garlic</small></span><span class="price">&#8369;95</span></li>
+          <li><span class="name">Sinigang na baboy<small>Sour tamarind soup</small></span><span class="price">&#8369;110</span></li>
+          <li><span class="name">Ginataang kalabasa at sitaw<small>Squash and beans in coconut milk</small></span><span class="price">&#8369;85</span></li>
+          <li><span class="name">Chicken tinola<small>Ginger broth, sayote</small></span><span class="price">&#8369;100</span></li>
+        </ul>
+        <div class="cat">Panghimagas (dessert)</div>
+        <div class="empty">No desserts today. Ask us on Messenger what's cooking tomorrow.</div>
+      </section>
+
+      <div>
+        <section id="hours" aria-label="Opening hours">
+          <h2>Opening hours</h2>
+          <table class="hours">
+            <tbody>
+              <tr><th scope="row">Mon to Fri</th><td>6:00 AM to 8:00 PM</td></tr>
+              <tr><th scope="row">Saturday</th><td>7:00 AM to 3:00 PM</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+          <p class="sub" style="margin-top:8px">Hours are ILLUSTRATIVE.</p>
+        </section>
+
+        <section id="map" aria-label="Find us">
+          <h2>Find us</h2>
+          <div class="map" role="img" aria-label="Map placeholder">Map placeholder<br>(the real map goes here for a real business)</div>
+          <p class="addr">123 Sampaguita St., Barangay Example (ILLUSTRATIVE address)</p>
+          <a class="btn outlined" href="#map" aria-disabled="true">Open in Maps</a>
+        </section>
+      </div>
+    </div>
+
+    <div class="cta wrap"><a class="btn filled" href="https://m.me/">Order on Messenger</a></div>
+  </main>
+
+  <footer>
+    <p>Photo: <a href="https://www.pexels.com/photo/a-delicious-pork-adobo-with-hard-boiled-eggs-in-a-bowl-beside-rice-6525933/">FOX on Pexels</a>.</p>
+    <p>Demo site by a web developer. This business is made up.</p>
+  </footer>
+</body>
+</html>

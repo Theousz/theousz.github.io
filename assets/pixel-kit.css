@@ -1,0 +1,515 @@
+/*
+ * pixel-kit.css — clean minimalist base + pixel accents for interactive things.
+ *
+ * Rule of thumb: static content stays calm (hairlines, plain text, whitespace);
+ * anything the visitor can interact with gets the pixel treatment.
+ *
+ * Sections
+ *   1. Tokens (light + dark)
+ *   2. Base
+ *   3. Typography helpers
+ *   4. Buttons & links
+ *   5. Cards, notched boxes, dividers, badges
+ *   6. Meters, caret, toasts
+ *   7. Icons, pixelated images, particles
+ *   8. Pixel cursor
+ *   9. Focus, reduced motion, utilities
+ */
+
+/* ------------------------------------------------------------------
+ * 1. Tokens
+ * ------------------------------------------------------------------ */
+:root {
+  /* Colour: one neutral family + ONE accent. */
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #161616;
+  --muted: #6e6c66;
+  --line: #e2e0d8;
+  --accent: #ff4d2e;
+  --accent-ink: #ffffff; /* text on top of the accent */
+
+  /* One "art pixel". Borders, hard shadows and steps are multiples of it. */
+  --px: 2px;
+
+  /* Type: a clean body font + a pixel font for short UI text only. */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-pixel: "Silkscreen", "Pixelify Sans", ui-monospace, "Courier New", monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* 8px spacing grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+
+  --content: 1080px;
+  --measure: 65ch;
+
+  /* Motion: short durations, always used with steps() for a frame-by-frame feel. */
+  --step-fast: 120ms;
+  --step-med: 240ms;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --surface: #1b1b1b;
+    --ink: #f1efe9;
+    --muted: #9a978f;
+    --line: #2c2b28;
+    --accent: #ff6a4d;
+    --accent-ink: #121212;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1b1b1b;
+  --ink: #f1efe9;
+  --muted: #9a978f;
+  --line: #2c2b28;
+  --accent: #ff6a4d;
+  --accent-ink: #121212;
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------
+ * 2. Base
+ * ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+p {
+  max-width: var(--measure);
+}
+
+.px-container {
+  width: min(100% - 2 * var(--space-4), var(--content));
+  margin-inline: auto;
+}
+
+.px-section {
+  padding-block: var(--space-8);
+}
+
+@media (max-width: 720px) {
+  .px-section {
+    padding-block: var(--space-7);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 3. Typography helpers
+ * Pixel fonts stay crisp only at multiples of their design size (8 / 16 / 24 / 32px).
+ * ------------------------------------------------------------------ */
+.px-label {
+  font: 400 16px/1 var(--font-pixel);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.px-title {
+  font: 400 32px/1.15 var(--font-pixel);
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.px-muted {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+ * 4. Buttons & links
+ * Arcade-key buttons: square, 2px ink border, hard offset shadow, stepped press.
+ * ------------------------------------------------------------------ */
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 16px;
+  font: 400 16px/1 var(--font-pixel);
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--px) solid var(--ink);
+  border-radius: 0;
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--ink);
+  text-decoration: none;
+  transition:
+    transform var(--step-fast) steps(2),
+    box-shadow var(--step-fast) steps(2);
+}
+
+.px-btn:hover {
+  transform: translate(calc(var(--px) * -1), calc(var(--px) * -1));
+  box-shadow: calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--ink);
+}
+
+.px-btn:active {
+  transform: translate(calc(var(--px) * 2), calc(var(--px) * 2));
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.px-btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.px-btn--ghost {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+.px-btn--ghost:hover {
+  border-color: var(--ink);
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--ink);
+}
+
+/* Square icon-only button (sound toggle, menu). Always give it an aria-label. */
+.px-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: var(--px) solid transparent;
+  border-radius: 0;
+  transition: border-color var(--step-fast) steps(1);
+}
+
+.px-icon-btn:hover,
+.px-icon-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+
+.px-icon-btn[aria-pressed="true"] {
+  color: var(--accent);
+}
+
+/* Text links: thick underline that turns into a solid highlight on hover. */
+.px-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--px);
+  text-underline-offset: 4px;
+  transition:
+    background-color var(--step-fast) steps(1),
+    color var(--step-fast) steps(1);
+}
+
+.px-link:hover {
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration-color: transparent;
+}
+
+/* Arrow that nudges in two frames on hover: <a class="px-nudge">More <i data-px-icon="arrow-right" data-size="16"></i></a> */
+.px-nudge .px-icon {
+  transition: transform var(--step-fast) steps(2);
+}
+
+.px-nudge:hover .px-icon {
+  transform: translateX(calc(var(--px) * 2));
+}
+
+/* ------------------------------------------------------------------
+ * 5. Cards, notched boxes, dividers, badges
+ * ------------------------------------------------------------------ */
+
+/* Calm by default (hairline), pixel on interaction (ink border + hard shadow). */
+.px-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--step-fast) steps(2),
+    box-shadow var(--step-fast) steps(2),
+    border-color var(--step-fast) steps(1);
+}
+
+a.px-card:hover,
+button.px-card:hover,
+.px-card[data-px-interactive]:hover {
+  border-color: var(--ink);
+  transform: translate(calc(var(--px) * -2), calc(var(--px) * -2));
+  box-shadow: calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--ink);
+}
+
+/* Notched corners (the classic 8-bit box). The outline is drawn with box-shadows,
+   so leave a little margin around the element for it. */
+.px-notch {
+  background: var(--surface);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink);
+}
+
+.px-divider {
+  height: var(--px);
+  border: 0;
+  margin: var(--space-6) 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--line) 0 calc(var(--px) * 2),
+    transparent calc(var(--px) * 2) calc(var(--px) * 4)
+  );
+}
+
+.px-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 8px;
+  margin: var(--px);
+  font: 400 16px/1 var(--font-pixel);
+  background: var(--surface);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink);
+}
+
+/* ------------------------------------------------------------------
+ * 6. Meters, caret, toasts
+ * ------------------------------------------------------------------ */
+
+/* Segmented meter: <div class="px-meter" style="--value: 70%" role="img" aria-label="70%"><span></span></div> */
+.px-meter {
+  height: 12px;
+  padding: var(--px);
+  border: var(--px) solid var(--ink);
+}
+
+.px-meter > span {
+  display: block;
+  height: 100%;
+  width: var(--value, 0%);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 8px, transparent 8px 10px);
+  transition: width var(--step-med) steps(6);
+}
+
+/* Blinking block caret, used by the typewriter. */
+.px-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: px-blink 1s steps(1) infinite;
+}
+
+/* Typewriter caret floats at the text position without taking up space. */
+.px-caret--float {
+  position: absolute;
+}
+
+.px-type-rest {
+  visibility: hidden;
+}
+
+@keyframes px-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Achievement toasts */
+.px-toasts {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  display: grid;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.px-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 260px;
+  max-width: 340px;
+  padding: var(--space-3);
+  margin: var(--px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    calc(var(--px) * 3) calc(var(--px) * 3) 0 0 var(--ink);
+  animation: px-toast-in var(--step-med) steps(4) both;
+}
+
+.px-toast .px-icon {
+  color: var(--accent);
+}
+
+.px-toast.is-leaving {
+  animation: px-toast-out var(--step-med) steps(4) both;
+}
+
+.px-toast__label {
+  font: 600 11px/1.4 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.px-toast__title {
+  font: 400 16px/1.3 var(--font-pixel);
+}
+
+.px-toast__desc {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@keyframes px-toast-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@keyframes px-toast-out {
+  to {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 7. Icons, pixelated images, particles
+ * ------------------------------------------------------------------ */
+.px-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+[data-px-icon] {
+  display: inline-flex;
+  font-style: normal;
+}
+
+/* Real pixel art (small PNGs) scaled up: keep the pixels hard. Scale by whole numbers. */
+.px-art {
+  image-rendering: pixelated;
+}
+
+.px-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.px-frame > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.px-pixelated {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.px-particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------------------
+ * 8. Pixel cursor (enabled by PixelKit.cursor.install)
+ * ------------------------------------------------------------------ */
+.px-has-cursor,
+.px-has-cursor * {
+  cursor: var(--px-cursor, auto);
+}
+
+.px-has-cursor :is(a[href], button, [role="button"], label, select, summary, [data-px-sfx], [data-px-reveal-host]),
+.px-has-cursor :is(a[href], button, [role="button"], label, summary) * {
+  cursor: var(--px-cursor-hover, pointer);
+}
+
+.px-has-cursor :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"]), textarea, [contenteditable="true"]) {
+  cursor: text;
+}
+
+/* ------------------------------------------------------------------
+ * 9. Focus, reduced motion, utilities
+ * ------------------------------------------------------------------ */
+:focus-visible {
+  outline: var(--px) solid var(--accent);
+  outline-offset: calc(var(--px) * 2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.px-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

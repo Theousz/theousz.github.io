@@ -1,0 +1,757 @@
+/*
+ * page.css — styles specific to this portfolio.
+ * The kit (assets/pixel-kit.css) is left untouched; we only override its tokens here.
+ *
+ * Sections
+ *   1. Phosphor palette (dark, green accent)
+ *   2. Header & nav
+ *   3. Hero & player card
+ *   4. Section headings
+ *   5. About
+ *   6. Experience timeline
+ *   7. Projects
+ *   8. Contact & footer
+ *   9. Mochi the pet
+ *  10. Easter egg & responsive
+ */
+
+/* ------------------------------------------------------------------
+ * 1. Phosphor palette (dark, green accent)
+ * Same specificity as the kit's dark rule, but loaded later, so it wins.
+ * ------------------------------------------------------------------ */
+:root,
+:root[data-theme="dark"] {
+  --bg: #0f1110;
+  --surface: #161a17;
+  --ink: #e8f0e6;
+  --muted: #8d9d8b;
+  --line: #263026;
+  --accent: #7cff6b;
+  --accent-ink: #0f1110;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fixed header is 64px tall, so anchors need room above them. */
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+/* ------------------------------------------------------------------
+ * 2. Header & nav
+ * ------------------------------------------------------------------ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: 64px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .px-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0;
+  font: 400 16px/1 var(--font-pixel);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+
+.logo.is-hopping {
+  animation: hop 360ms steps(3);
+}
+
+@keyframes hop {
+  50% { transform: translateY(-8px); }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.nav a {
+  padding: 8px 10px;
+  font: 400 16px/1 var(--font-pixel);
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: var(--px) solid transparent;
+}
+
+.nav a:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+/* The link of the section you are reading */
+.nav a.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+ * 3. Hero & player card
+ * ------------------------------------------------------------------ */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-top: 112px;
+  /* A very faint dot grid: calm, but hints at the pixel world. */
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero h1 {
+  min-height: 3.2em; /* reserve space so the typewriter does not shift the layout */
+  margin: var(--space-3) 0 var(--space-4);
+  font: 600 clamp(40px, 6vw, 68px)/1.05 var(--font-body);
+  letter-spacing: -0.025em;
+}
+
+.hero .lead {
+  margin: 0 0 var(--space-5);
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  animation: px-blink 1.2s steps(1) infinite;
+}
+
+.player {
+  padding: var(--space-4);
+  margin: var(--px);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  color: var(--accent);
+  background: var(--bg);
+  border: var(--px) solid var(--ink);
+}
+
+.player-name {
+  margin: 4px 0 0;
+  font: 400 24px/1.1 var(--font-pixel);
+}
+
+.stats {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font: 400 16px/1 var(--font-pixel);
+  text-transform: uppercase;
+}
+
+.stat-row span:last-child {
+  color: var(--accent);
+}
+
+.player-foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+ * 4. Section headings
+ * ------------------------------------------------------------------ */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.section-num {
+  font: 400 16px/1 var(--font-pixel);
+  color: var(--accent);
+}
+
+.section-head .rule {
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ------------------------------------------------------------------
+ * 5. About
+ * ------------------------------------------------------------------ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-7);
+}
+
+.about-grid p {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+}
+
+.about-grid p strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.quests {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quests li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: transform var(--step-fast) steps(2), border-color var(--step-fast) steps(1);
+}
+
+.quests li:hover {
+  border-color: var(--accent);
+  transform: translateX(calc(var(--px) * 2));
+}
+
+.quests .px-icon {
+  color: var(--accent);
+}
+
+.quests b {
+  display: block;
+  font: 400 16px/1.2 var(--font-pixel);
+  text-transform: uppercase;
+}
+
+.quests span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* ------------------------------------------------------------------
+ * 6. Experience timeline
+ * ------------------------------------------------------------------ */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--space-6);
+  list-style: none;
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* The vertical rail */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: var(--px);
+  background: repeating-linear-gradient(180deg, var(--line) 0 8px, transparent 8px 12px);
+}
+
+.timeline li {
+  position: relative;
+}
+
+/* Square node on the rail, fills with the accent on hover */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-6));
+  top: 24px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border: var(--px) solid var(--muted);
+  transition: background-color var(--step-fast) steps(1), border-color var(--step-fast) steps(1);
+}
+
+.timeline li:hover::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.job {
+  padding: var(--space-4);
+}
+
+.job-meta {
+  font: 400 16px/1 var(--font-pixel);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.job h3 {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.job h3 span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.job p {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------------
+ * 7. Projects
+ * ------------------------------------------------------------------ */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+.work-grid img {
+  aspect-ratio: 4 / 3;
+}
+
+.work-body {
+  padding: var(--space-4);
+}
+
+.work-body h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: var(--space-2) 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.work-body h3 .px-icon {
+  color: var(--muted);
+}
+
+.work-body p {
+  margin: 0 0 var(--space-3);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hint {
+  margin-top: var(--space-5);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+ * 8. Contact & footer
+ * ------------------------------------------------------------------ */
+.contact-box {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: var(--space-6);
+}
+
+.contact-box h2 {
+  margin: 0;
+  font: 600 clamp(32px, 5vw, 52px)/1.1 var(--font-body);
+  letter-spacing: -0.02em;
+}
+
+.contact-box p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* extra bottom space so Mochi never covers the footer text */
+  padding-block: var(--space-5) 112px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+ * 9. Mochi the pet (drawn on a canvas by pet.js)
+ * ------------------------------------------------------------------ */
+.pet {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 90;
+  width: 64px;
+  height: 72px;
+  pointer-events: none; /* only the canvas itself is clickable */
+  will-change: transform;
+}
+
+.pet-body {
+  display: block;
+  pointer-events: auto;
+  width: 64px;
+  height: 72px;
+  image-rendering: pixelated;
+}
+
+.pet-body {
+  touch-action: none; /* lets her be dragged on touch screens without scrolling the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pet-body.is-flipped {
+  transform: scaleX(-1);
+}
+
+.pet-bubble {
+  position: absolute;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 12px;
+  margin: var(--px);
+  font: 400 16px/1.3 var(--font-pixel);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--step-fast) steps(2), visibility 0s linear var(--step-fast);
+}
+
+/* Little square "tail" that points down at Mochi */
+.pet-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--surface);
+  box-shadow: var(--px) var(--px) 0 0 var(--ink), calc(var(--px) * -1) 0 0 0 var(--ink), 0 var(--px) 0 0 var(--ink);
+}
+
+.pet-bubble.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Open below her when she is carried to the top of the screen */
+.pet-bubble.is-below { bottom: auto; top: 84px; }
+.pet-bubble.is-below::after { bottom: auto; top: -10px; }
+
+/* Keep the bubble on screen when Mochi is near an edge */
+.pet-bubble.is-left { left: 0; transform: none; }
+.pet-bubble.is-right { left: auto; right: 0; transform: none; }
+.pet-bubble.is-left::after { left: 32px; }
+.pet-bubble.is-right::after { left: auto; right: 28px; }
+
+/* ------------------------------------------------------------------
+ * 10. Easter egg & responsive
+ * ------------------------------------------------------------------ */
+
+/* Typing "pixel" switches the headings to the pixel font. */
+.pixel-mode h1,
+.pixel-mode h2,
+.pixel-mode h3 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .menu-btn {
+    display: inline-grid;
+  }
+
+  /* On phones the nav becomes a dropdown panel under the header */
+  .nav {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav.is-open {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 14px 0;
+  }
+
+  .nav-tools {
+    display: flex;
+    align-items: center;
+  }
+
+  .contact-box {
+    padding: var(--space-4);
+  }
+
+  .timeline {
+    padding-left: var(--space-5);
+  }
+
+  .timeline li::before {
+    left: calc(-1 * var(--space-5));
+  }
+
+  .pet-bubble {
+    max-width: 180px;
+  }
+}
+
+/* Toasts sit bottom-right; on small screens move them to the top so they don't cover Mochi. */
+@media (max-width: 720px) {
+  .px-toasts {
+    top: 76px;
+    bottom: auto;
+    left: var(--space-3);
+    right: var(--space-3);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 11. Chat with Mochi
+ * ------------------------------------------------------------------ */
+.chat {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 95;
+  width: min(360px, calc(100vw - 48px));
+  max-height: min(520px, calc(100svh - 112px));
+  display: flex;
+  flex-direction: column;
+  margin: var(--px);
+}
+
+.chat[hidden] {
+  display: none;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-title {
+  margin: 0;
+  font: 400 16px/1 var(--font-pixel);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  min-height: 140px;
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+
+.chat-msg {
+  max-width: 85%;
+  padding: 8px 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-msg--mochi {
+  align-self: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.chat-chips {
+  display: flex;
+  flex-wrap: nowrap; /* one scrollable row so the message log keeps its room */
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  overflow-x: auto;
+}
+
+.chat-chips .chat-chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+.chat-chips:not(:empty) {
+  padding-bottom: var(--space-3); /* room for the hard button shadow */
+}
+
+/* Smaller arcade buttons for quick replies */
+.chat-chip {
+  padding: 6px 10px;
+  font-size: 16px;
+  box-shadow: var(--px) var(--px) 0 var(--ink);
+}
+
+.chat-form {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  font: 400 15px/1.2 var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  border: var(--px) solid var(--line);
+  border-radius: 0;
+}
+
+.chat-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.chat-send {
+  padding: 8px 12px;
+}
+
+@media (max-width: 720px) {
+  /* Sit above Mochi (she is 72px tall) instead of covering her */
+  .chat {
+    right: 16px;
+    left: 16px;
+    width: auto;
+    bottom: 88px;
+    max-height: calc(100svh - 168px);
+  }
+}
