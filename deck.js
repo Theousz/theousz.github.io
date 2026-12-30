@@ -20,7 +20,7 @@
   var slides = [].slice.call(deck.querySelectorAll('.slide'));
   var live = document.getElementById('live');
   var links = document.querySelectorAll('.dots a, .sheet a'), navs = document.querySelectorAll('.nav a');
-  var cur = -1, announce = false;
+  var cur = -1, goal = 0, gliding = false, announce = false;   // goal = where goTo() is gliding to, only valid while gliding
 
   function setCurrent(i) {
     if (i === cur) return;
@@ -41,7 +41,7 @@
   function goTo(i, opts) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     opts = opts || {};
-    announce = true;
+    announce = true; goal = i; gliding = true;
     slides[i].removeAttribute('inert');
     deck.scrollTo({ left: i * deck.clientWidth, behavior: opts.instant || !motionOK() ? 'auto' : 'smooth' });
     if (opts.hash !== false) { try { history.replaceState(null, '', '#' + slides[i].id); } catch (err) {} }
@@ -53,9 +53,12 @@
   deck.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; setCurrent(indexNow()); }); }
     clearTimeout(settle);
-    settle = setTimeout(function () { setCurrent(indexNow()); setInert(); }, 120);
+    settle = setTimeout(function () { setCurrent(indexNow()); setInert(); gliding = false; }, 120);
   }, { passive: true });
-  window.addEventListener('resize', function () { deck.scrollLeft = cur * deck.clientWidth; });
+  // The visitor takes over (finger, mouse button, sideways wheel or trackpad): from now on only the real position counts.
+  deck.addEventListener('pointerdown', function () { gliding = false; });
+  deck.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) gliding = false; }, { passive: true });
+  window.addEventListener('resize', function () { deck.scrollLeft = (gliding ? goal : cur) * deck.clientWidth; });
 
   // ---------- NEW in Option 1: mouse wheel moves the deck sideways (desktop mouse only) ----------
   // Who gets it: a fine pointer that can hover, motion allowed, any window width. Checked on every

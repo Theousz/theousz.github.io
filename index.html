@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Arnold L. Baraga, a full-stack web developer in the Philippines who builds simple, fast web apps and websites.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
   <!-- Old pixel files stay linked: the pixel kit (cursor, sound, particles, secrets) still uses them. deck.css loads last so the deck wins. -->
   <link rel="stylesheet" href="assets/pixel-kit.css">
   <link rel="stylesheet" href="page.css">
@@ -56,12 +56,16 @@
   <section class="slide" id="company" aria-labelledby="company-h" data-name="Company work">
     <div class="wrap slide-in">
       <h2 id="company-h" tabindex="-1" class="reveal" style="--i:0">Company work</h2>
-      <ul class="jobs reveal" style="--i:1">
-        <li><h3>Cash management system</h3><p>Adapted an existing system to a company's own process as the only developer. I ran the project meetings, added enhancements, fixed bugs, and now maintain it.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></li>
-        <li><h3>Government sales system</h3><p>Started this system, then finished it with a senior developer. I built the user interface and part of the backend.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></li>
-        <li><h3>Fuel promo module</h3><p>Built a module that Sales and Marketing use to register promos and allocate promo prices.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></li>
+      <p class="hint reveal" style="--i:1">Each star is a project. Pick one<span class="hint-play">, or play with the sky</span>.</p>
+      <!-- Each project is one star. --x, --y = its place in the sky, --size, --tint = its color, --wait = where its shimmer starts.
+           company.js adds the stars; without it this is a plain list. Pictures: 16:9, put the <img> in place of the <span>. -->
+      <ul class="sky reveal" id="sky" style="--i:2">
+        <li style="--x:47%;--y:76%;--size:22px;--tint:#A9C4FF;--wait:0s"><h3>Cash management system</h3><div class="job-info"><p>Adapted an existing system to a company's own process as the only developer. I ran the project meetings, added enhancements, fixed bugs, and now maintain it.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></div><div class="job-shot"><!-- picture: <img src="assets/company/cash-management.jpg" alt="Cash management system screen with sample data"> --><span>Screenshot coming soon</span></div></li>
+        <li style="--x:13%;--y:24%;--size:18px;--tint:#FFE2B0;--wait:-1.3s"><h3>Government sales system</h3><div class="job-info"><p>Started this system, then finished it with a senior developer. I built the user interface and part of the backend.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></div><div class="job-shot"><!-- picture: <img src="assets/company/government-sales.jpg" alt="Government sales system screen with sample data"> --><span>Screenshot coming soon</span></div></li>
+        <li style="--x:15%;--y:76%;--size:17px;--tint:#C9D6FF;--wait:-2.6s"><h3>Fuel promo module</h3><div class="job-info"><p>Built a module that Sales and Marketing use to register promos and allocate promo prices.</p><p class="tools">PHP (CodeIgniter 4) · JavaScript · SQL Server</p></div><div class="job-shot"><!-- picture: <img src="assets/company/fuel-promo.jpg" alt="Fuel promo module screen with sample data"> --><span>Screenshot coming soon</span></div></li>
+        <li style="--x:38%;--y:30%;--size:16px;--tint:#FFC79A;--wait:-3.9s"><h3>Registration module</h3><div class="job-info"><p>Built a registration module for the Sales Department, replacing paper forms and Excel.</p></div><div class="job-shot"><!-- picture: <img src="assets/company/registration.jpg" alt="Registration module screen with sample data"> --><span>Screenshot coming soon</span></div></li>
+        <li style="--x:71%;--y:36%;--size:14px;--tint:#BFD8FF;--wait:-5.2s"><h3>ERP data integration</h3><div class="job-info"><p>Pulled Acumatica ERP data into internal systems by building Generic Inquiries and reading them through the API.</p></div><div class="job-shot"><!-- picture: <img src="assets/company/erp-integration.jpg" alt="ERP data integration screen with sample data"> --><span>Screenshot coming soon</span></div></li>
       </ul>
-      <p class="muted reveal" style="--i:2">Company work, so screens are not shown.</p>
     </div>
   </section>
 
@@ -96,6 +100,13 @@
   </section>
 </main>
 
+<!-- Company work: the big view (company.js fills it from the project's texts above). Outside the deck, so a slide cannot clip it. -->
+<div class="job-view" id="jobHover" popover="manual" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="view-title">
+  <button class="view-close" type="button" aria-label="Close">&times;</button>
+  <div class="view-shot"></div>
+  <div class="view-side"><h3 id="view-title"></h3><div class="view-info" role="group" aria-label="Project details"></div></div>
+</div>
+
 <div class="ctrl" role="group" aria-label="Slide controls">
   <nav class="dots" aria-label="Slides">
     <ol>
@@ -121,5 +132,6 @@
 <script src="cursor.js"></script>
 <script src="page.js"></script>
 <script src="deck.js"></script>
+<script src="company.js"></script>
 </body>
 </html>

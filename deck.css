@@ -19,8 +19,13 @@
   --available-container:  light-dark(#D3F0DC, #1D3B29);
   --on-available-container: light-dark(#10331D, #C9F0D6);
   --available-dot:        light-dark(#1E8E4A, #5BD98B);
-  --blob-a:               light-dark(#DCD6F7, #424874);
-  --blob-b:               light-dark(#A6B1E1, #2B2F58);
+  --edge-1:               light-dark(#DCD6F7, #424874);   /* edge glow: a ring of 7 soft colors */
+  --edge-2:               light-dark(#E6D3F5, #5A4684);
+  --edge-3:               light-dark(#CFC8F5, #3A3F78);
+  --edge-4:               light-dark(#A6B1E1, #5B69B8);   /* the strongest one in both themes */
+  --edge-5:               light-dark(#C9D3F7, #2F3F86);
+  --edge-6:               light-dark(#BFD6F5, #36609A);
+  --edge-7:               light-dark(#D3CDF6, #3E4590);
   --glass:                light-dark(rgb(244 238 255 / .78), rgb(43 47 88 / .72));
   --glass-solid:          light-dark(#F4EEFF, #2B2F58);
   --soft-edge:            light-dark(rgb(66 72 116 / .25), rgb(220 214 247 / .18));
@@ -31,7 +36,7 @@
 
   --r-s: 12px; --r-m: 20px; --r-l: 24px; --r-full: 999px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 40px; --s8: 64px; --s9: 96px;
-  --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: Figtree, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --head-h: 48px;
   --pad-t: calc(var(--s3) + var(--head-h) + var(--s3));   /* 72px: 12 + 48 theme button + 12 */
   --pad-b: 88px;                                           /* 16 + 56 row (dots row) + 16 */
@@ -50,47 +55,35 @@
 html { background: var(--surface); }
 html, body { block-size: 100%; }
 body { margin: 0; overflow: hidden; font: 400 16px/24px var(--font); color: var(--on-surface); overflow-wrap: anywhere; }
-/* Edge glow (from mock .team/design/palette-glow-3-vignette.html), centre plain. Widths are %, so a 390px phone gets thin edge glows.
-   ::before = the glow. Static (reduced motion / no conic support): left + right vignette.
-   With motion: a huge square with a conic arc, rotated on the compositor (transform only), so the arc travels
-   left -> top -> right -> bottom (clockwise) around the screen centre; --turn (deck.js, slide index * 40deg) shifts it per slide.
-   ::after = a plain --surface cover, opaque in the centre and fading out toward the 4 edges (32% sides, 16% top/bottom,
-   top/bottom keep .4 cover = glow capped at .6) so only the edge band shows and text stays on plain surface.
-   ::after only exists with motion on, so the static vignette is never dimmed.
-   Stronger glow 2026-12-20 (static blob-b 60%, conic peak 58%): measured worst case --outline 2.72:1 on the glow; --outline-strong >= 3.87:1 is used wherever a border/scrollbar can sit on the glow. */
+/* Edge glow (from mock .team/design/site-final-approved.html, 2026-12-30): soft colors on all four edges, centre plain.
+   ::before = the glow: a ring of 7 colors around the screen centre. With motion it is a huge square that turns on the
+   compositor (transform only); --turn (deck.js, slide index * 40deg) shifts it per slide. With reduced motion the ring stands still.
+   Without conic-gradient support: the same colors in a straight line.
+   ::after = a plain --surface cover: whole in the centre, thinner toward each edge (--fade). Widths are %, so a phone gets thin glows.
+   Contrast, calculated 2026-12-30 for the strongest color at each place, both themes: --outline-strong at least 3.8:1 (scrollbar in the
+   very corner; theme button 4.0, outlined button 4.8), dots at least 5.0:1, text and star names at least 6.2:1. */
 @property --turn { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
 body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-body::before {
-  background:
-    linear-gradient(to right, color-mix(in srgb, var(--blob-a) 80%, transparent) 0%, color-mix(in srgb, var(--blob-a) 30%, transparent) 14%, transparent 32%),
-    linear-gradient(to left, color-mix(in srgb, var(--blob-b) 60%, transparent) 0%, color-mix(in srgb, var(--blob-b) 28%, transparent) 14%, transparent 32%);
+body::before { background: linear-gradient(135deg, var(--edge-1), var(--edge-2), var(--edge-3), var(--edge-4), var(--edge-5), var(--edge-6), var(--edge-7)); }
+body::after {
+  --fade: rgb(0 0 0 / .62), rgb(0 0 0 / .8) 5%, rgb(0 0 0 / .94) 10%, #000 16%;
+  background: var(--surface);
+  -webkit-mask: linear-gradient(to right, var(--fade)), linear-gradient(to left, var(--fade)), linear-gradient(to bottom, var(--fade)), linear-gradient(to top, var(--fade));
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, var(--fade)), linear-gradient(to left, var(--fade)), linear-gradient(to bottom, var(--fade)), linear-gradient(to top, var(--fade));
+  mask-composite: intersect;
 }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (background: conic-gradient(from 0deg, red, red)) {
+@supports (background: conic-gradient(from 0deg, red, red)) {
+  body::before { background: conic-gradient(from var(--ring-start, 0deg), var(--edge-1), var(--edge-2) 50deg, var(--edge-3) 95deg, var(--edge-4) 135deg, var(--edge-5) 190deg, var(--edge-6) 245deg, var(--edge-7) 305deg, var(--edge-1)); }
+  @media (prefers-reduced-motion: no-preference) {
     :root { transition: --turn 900ms var(--ease-soft); }
-    body::after {
-      background: var(--surface);
-      -webkit-mask:
-        linear-gradient(to right, transparent, #000 32%), linear-gradient(to left, transparent, #000 32%),
-        linear-gradient(to bottom, rgb(0 0 0 / .4), #000 16%), linear-gradient(to top, rgb(0 0 0 / .4), #000 16%);
-      -webkit-mask-composite: source-in;
-      mask:
-        linear-gradient(to right, transparent, #000 32%), linear-gradient(to left, transparent, #000 32%),
-        linear-gradient(to bottom, rgb(0 0 0 / .4), #000 16%), linear-gradient(to top, rgb(0 0 0 / .4), #000 16%);
-      mask-composite: intersect;
-    }
     /* infinite on purpose: background ambience, transform only, off under reduced motion.
-       Peak (blob-b) sits at from+80deg, so +190deg starts it on the left (270deg). 1.42 x 100vmax square (>= screen diagonal) covers the screen at any angle; fixed + body overflow:hidden = no scroll. */
+       1.42 x 100vmax square (>= screen diagonal) covers the screen at any angle; fixed + body overflow:hidden = no scroll. */
     body::before {
+      --ring-start: var(--turn, 0deg);
       inset: auto; top: 50%; left: 50%; inline-size: calc(100vmax * 1.42); block-size: calc(100vmax * 1.42); margin: calc(100vmax * -0.71) 0 0 calc(100vmax * -0.71);
-      background: conic-gradient(from calc(var(--turn, 0deg) + 190deg),
-        transparent 0deg,
-        color-mix(in srgb, var(--blob-a) 65%, transparent) 35deg,
-        color-mix(in srgb, var(--blob-b) 58%, transparent) 80deg,
-        color-mix(in srgb, var(--primary) 20%, transparent) 130deg,
-        transparent 190deg 360deg);
       will-change: transform;
-      animation: edge-spin 24s linear infinite;
+      animation: edge-spin 24s linear infinite;   /* 24s = SPIN_TIME in company.js: the stars travel with it */
     }
     @keyframes edge-spin { to { transform: rotate(360deg); } }
   }
@@ -143,12 +136,15 @@ html:not(.js) { --pad-t: 168px; }
   overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
   scrollbar-width: none;
+  position: relative; z-index: 1;   /* in front of the tiny stars (.dust) */
+  -webkit-tap-highlight-color: transparent;   /* company.js listens for taps here: iPhones would flash the whole page */
 }
+.deck a { -webkit-tap-highlight-color: initial; }
 .deck::-webkit-scrollbar { display: none; }
 .slide {
   flex: 0 0 100%; block-size: 100%;
   scroll-snap-align: start; scroll-snap-stop: always;
-  overflow-y: auto; overscroll-behavior: contain;
+  overflow-y: auto; overscroll-behavior: auto contain;   /* sideways must stay auto: in new Chrome 'contain' here stops a finger swipe from reaching the deck */
   scroll-padding-block: var(--pad-t) var(--pad-b);
   padding-block: var(--pad-t) var(--pad-b);
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--pad-b) + 8px), transparent calc(100% - var(--pad-b) + 56px));
@@ -175,7 +171,8 @@ html:not(.js) { --pad-t: 168px; }
 .h-touch { display: none; }
 @media (hover: none) and (pointer: coarse) { .h-touch { display: inline; } .h-mouse { display: none; } }
 
-h2 { margin: 0; font: 600 28px/36px var(--font); text-wrap: balance; }
+h2 { margin: 0; font: 700 30px/38px var(--font); letter-spacing: -.02em; text-wrap: balance; }
+@media (min-width: 768px) { h2 { font-size: 36px; line-height: 44px; } }
 h3 { margin: 0; font: 600 22px/28px var(--font); text-wrap: balance; }
 p { margin: 0; max-inline-size: 65ch; }
 .muted { color: var(--on-surface-variant); }
@@ -196,12 +193,162 @@ p { margin: 0; max-inline-size: 65ch; }
 .facts li { padding: var(--s1) var(--s3); border-radius: var(--r-full); border: 1px solid var(--outline); color: var(--on-surface-variant); font-size: 14px; line-height: 20px; }
 .empty { padding: var(--s5); border-radius: var(--r-l); border: 1px dashed var(--outline); color: var(--on-surface-variant); text-align: center; max-inline-size: none; }
 
-/* Company work: three text cards, one column on phones, three on wide screens. */
-.jobs { list-style: none; margin: 0; margin-block-start: var(--slide-gap); padding: 0; display: grid; gap: var(--s4); }
-.jobs li { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5);
-  background: var(--surface-lowest); border: 1px solid var(--soft-edge); border-radius: var(--r-l); box-shadow: var(--shadow-soft); }
-.jobs .tools { margin-block-start: auto; font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
-@media (min-width: 900px) { .jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ---------- Company work: a star sky (design: .team/design/site-final-approved.html and site-phone-approved.html, 2026-12-30) ----------
+   Three forms:
+   1. Without company.js, or in an old browser: a plain list with every text.
+   2. .sky-ready (company.js runs) with reduced motion: a still sky inside the slide.
+   3. .sky-ready with motion: company.js moves the stars to .heaven, one layer over all slides. There it sets every position.
+   "Wide" below = a mouse and 900px or more (skyMq in company.js). "Small" = everything else: phones, tablets, narrow windows. */
+.hint { display: none; margin-block-start: var(--s2); color: var(--on-surface-variant); }
+.sky { list-style: none; margin: 0; margin-block-start: var(--slide-gap); padding: 0; display: grid; gap: var(--s5); max-inline-size: 760px; }
+.sky .job-info { display: grid; gap: var(--s2); margin-block-start: var(--s1); }
+.sky .tools, .view-info .tools, .job-shot { font-size: 14px; line-height: 20px; color: var(--on-surface-variant); }
+.job-shot { margin-block-start: var(--s2); }
+.job-shot img { display: block; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--r-m); }
+
+.sky-ready .hint { display: block; }
+.hint-play { display: none; }
+.slide.sky-ready { position: relative; }   /* star places are counted from the slide */
+.sky-ready .sky { position: relative; display: block; block-size: min(420px, 54dvh); margin: var(--s5) 0 0; max-inline-size: none; }
+.sky-ready .sky li { position: absolute; left: var(--at-x); top: var(--at-y); transform: translate(-50%, -50%); }
+:is(.sky-ready .sky, .heaven) li > :not(.star) { display: none; }   /* read in the big view instead */
+.heaven { position: fixed; inset: 0; z-index: 2; margin: 0; padding: 0; list-style: none; pointer-events: none; }   /* company.js finds the star for a press, so nothing below is blocked */
+.heaven li { position: absolute; left: 0; top: 0; will-change: transform; }
+.dust { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; pointer-events: none; color: var(--on-surface); }
+body > .dust { position: fixed; z-index: 0; }
+
+/* A star's place in the sky. Wide: --x, --y from index.html. */
+:is(.sky, .heaven) li { --at-x: var(--x); --at-y: var(--y); }
+@media not all and (hover: hover) and (pointer: fine) and (min-width: 900px) {   /* small: a zigzag, so every name has room */
+  :is(.sky, .heaven) li:nth-child(1) { --at-x: 42%; --at-y: 49%; }
+  :is(.sky, .heaven) li:nth-child(2) { --at-x: 24%; --at-y: 8%; }
+  :is(.sky, .heaven) li:nth-child(3) { --at-x: 27%; --at-y: 89%; }
+  :is(.sky, .heaven) li:nth-child(4) { --at-x: 73%; --at-y: 27%; }
+  :is(.sky, .heaven) li:nth-child(5) { --at-x: 76%; --at-y: 69%; }
+  @media (max-height: 480px) and (min-width: 480px) {   /* a phone held sideways: two rows */
+    .sky-ready .sky { block-size: 128px; margin-block-start: var(--s2); }
+    :is(.sky, .heaven) li:nth-child(1) { --at-x: 50%; --at-y: 18%; }
+    :is(.sky, .heaven) li:nth-child(2) { --at-x: 11%; --at-y: 18%; }
+    :is(.sky, .heaven) li:nth-child(3) { --at-x: 89%; --at-y: 18%; }
+    :is(.sky, .heaven) li:nth-child(4) { --at-x: 30%; --at-y: 66%; }
+    :is(.sky, .heaven) li:nth-child(5) { --at-x: 70%; --at-y: 66%; }
+  }
+}
+
+/* A star, like in a night photo: bright core, soft halo, thin light rays. Only gradients, no blur filters.
+   White light cannot show on a light page, so there the stars are dark blue. */
+.star { --core: light-dark(#2B3060, #FFFFFF); --glow: light-dark(#5A64B0, var(--tint));
+  position: relative; display: grid; place-items: center; inline-size: 64px; block-size: 64px; padding: 0; border: 0; border-radius: var(--r-m);
+  background: none; color: var(--on-surface); cursor: pointer; -webkit-user-select: none; user-select: none; }
+.star svg { inline-size: calc(var(--size) * 2.2); block-size: calc(var(--size) * 2.2); max-inline-size: none; overflow: visible; }
+.star span { position: absolute; top: calc(50% + 20px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 400 14px/20px var(--font); opacity: .85; }
+.star .c0 { stop-color: var(--core); }
+.star .c1 { stop-color: var(--glow); }
+.star .shine { transform-origin: 100px 100px; }
+.star .flare { opacity: 0; }   /* a second, stronger light: only while pointed at (.near), focused, held or locking in */
+.star:is(:hover, .near, :focus-visible, .held) :is(.flare, span), .star.locked .flare { opacity: 1; }
+.star.flying svg { transform: scale(.45); }   /* small on its way, full size at home */
+.star.flying span { opacity: 0; }
+.star.open svg { opacity: 0; }   /* it has become the big view */
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {   /* wide, same as skyMq in company.js */
+  .sky-ready .sky { block-size: min(380px, 54dvh); margin: 0; }
+  .star { inline-size: 56px; block-size: 56px; }
+  .star svg { inline-size: calc(var(--size) * 1.9); block-size: calc(var(--size) * 1.9); }
+  .star span { top: calc(50% + var(--size) * .5 + 10px); font-size: 12px; line-height: 16px; letter-spacing: .02em; opacity: .75; }
+  .star .halo { opacity: .55; }
+  .star .rays { opacity: .8; }
+  .star:is(:hover, .near, :focus-visible, .held) :is(.halo, .rays, span) { opacity: 1; }
+  .star.flying svg { transform: scale(.55); }
+  .star.flying span { font-size: 14px; line-height: 20px; }
+  .star.flying:is(.near, :focus-visible, .held) svg { transform: scale(1.3); }
+  /* The name of a traveling star: on the side with room. */
+  [data-side="right"] .star span { left: calc(50% + 34px); top: 50%; transform: translateY(-50%); }
+  [data-side="left"] .star span { left: auto; right: calc(50% + 34px); top: 50%; transform: translateY(-50%); }
+  [data-side="up"] .star span { top: auto; bottom: calc(50% + 30px); }
+  .deck.on-star, .deck.on-star * { cursor: var(--px-cursor-hover, pointer); }   /* the drawn cursor of pixel-kit.css */
+  .deck.holding, .deck.holding * { cursor: grabbing; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star svg { transition: transform 300ms cubic-bezier(.34, 1.4, .64, 1); }
+  .star span { transition: opacity 160ms linear; }
+  .star .halo, .star .rays { transition: opacity 300ms; }
+  .star .flare { transition: opacity 250ms; }
+  .star:not(.flying).near svg { transform: scale(1.4); }
+  .star.locked svg { transform: scale(2.6); }   /* the flash when a star locks in */
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {   /* a finger can play too */
+  .hint-play { display: inline; }
+  .slide.sky-ready { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }   /* resting on a star must not select text */
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hint-play { display: inline; }
+  .star:not(.flying, .locked):is(.near, :focus-visible, .held) svg { transform: scale(2.2); }
+  /* Infinite on purpose: a soft shimmer. */
+  .star:not(.near, :focus-visible, .held) .shine { animation: star-shine 5s ease-in-out var(--wait) infinite; }
+  @keyframes star-shine { 0%, 100% { opacity: 1; transform: none; } 18% { opacity: .78; transform: scale(.95); } 31% { opacity: .96; } 47% { opacity: .7; transform: scale(.92); } 66% { opacity: 1; transform: scale(1.03); } 82% { opacity: .84; } }
+}
+
+/* ---------- Company work: the big view (company.js) ----------
+   It grows out of the star. Without .shown it is as small as the star and unseen (the --star-... values come from the
+   script). With .shown it is the big picture alone; with .told the description has popped out of its side (--open-... values).
+   The browser moves every part between these states, so nothing is stretched. */
+.job-view {
+  /* Open, below 1200px wide: picture on top, text under it. 56px = one title line with its padding, 2px = the border. */
+  --open-w: min(640px, calc(100vw - 32px));
+  --open-h: min(calc((var(--open-w) - 2px) * 9 / 16 + 58px + var(--info-h, 120px)), calc(100dvh - 64px));
+  --open-pic-w: calc(var(--open-w) - 2px); --open-pic-h: max(120px, calc(var(--open-h) - 58px - var(--info-h, 120px)));
+  --open-text-left: 0px; --open-text-top: var(--open-pic-h); --open-text-w: calc(var(--open-w) - 2px); --open-title: 22px;
+  display: none; position: fixed; margin: 0; padding: 0; overflow: hidden; max-inline-size: none; max-block-size: none;
+  inset: var(--star-top) auto auto var(--star-left); inline-size: var(--star-size); block-size: var(--star-size);
+  background: transparent; color: var(--on-surface); border: 1px solid transparent; border-radius: var(--r-l); opacity: 0; }
+/* Open, from 1200px wide: screenshot 80% left, text 20% right. .45 makes the picture 16:9. */
+@media (min-width: 1200px) {
+  .job-view { --open-w: clamp(1000px, 76vw, 1100px); --open-h: min(calc(var(--open-w) * .45), calc(100dvh - 32px));
+    --open-pic-w: calc((var(--open-w) - 2px) * .8); --open-pic-h: calc(var(--open-h) - 2px);
+    --open-text-left: var(--open-pic-w); --open-text-top: 0px; --open-text-w: calc((var(--open-w) - 2px) * .2); --open-title: 20px; }
+}
+.job-view:popover-open { display: block; }   /* never set display on a closed view */
+.job-view.shown {
+  inset: calc(50dvh - var(--open-pic-h) / 2 - 1px) auto auto calc(50vw - var(--open-pic-w) / 2 - 1px);   /* the picture alone, centered */
+  inline-size: calc(var(--open-pic-w) + 2px); block-size: calc(var(--open-pic-h) + 2px);
+  background: var(--surface-lowest); border-color: var(--soft-edge); box-shadow: 0 24px 64px rgb(0 0 0 / .45); opacity: 1; }
+.job-view.told { top: calc(50dvh - var(--open-h) / 2); left: calc(50vw - var(--open-w) / 2);   /* picture and description, centered together */
+  inline-size: var(--open-w); block-size: var(--open-h); }
+.job-view.closing { pointer-events: none; }  /* the mouse goes through to the page */
+.job-view::backdrop { background: rgb(23 26 51 / 0); }
+.job-view.shown::backdrop { background: rgb(23 26 51 / .4); }
+
+/* The picture lies on top of the description. The waiting text sits in the middle, away from the close button. */
+.view-shot { -webkit-user-select: none; user-select: none;   /* a double click on a star must not select the waiting text */
+  position: absolute; z-index: 1; inset: 0 auto auto 0; inline-size: var(--star-size); block-size: var(--star-size); overflow: hidden;
+  background: var(--surface-container); color: var(--on-surface-variant); font-size: 14px; line-height: 20px; }
+.shown .view-shot { inline-size: var(--open-pic-w); block-size: var(--open-pic-h); }
+.view-shot:not(:has(img)) { display: grid; place-items: center; padding: var(--s4); text-align: center; }
+.view-shot img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; }   /* whole screenshot, never cropped */
+.view-close { position: absolute; z-index: 3; top: 8px; left: 8px; inline-size: 48px; block-size: 48px; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(23 26 51 / .86); color: #F4EEFF; font: 400 24px/1 var(--font); cursor: pointer; opacity: 0; }   /* the same in both themes, because it lies on the screenshot */
+.told .view-close { opacity: 1; }
+/* The description: title and details. It waits in its final place, outside the picture, until .told. */
+.view-side { position: absolute; top: var(--open-text-top); left: var(--open-text-left);
+  inline-size: var(--open-text-w); block-size: calc(var(--open-h) - 2px - var(--open-text-top));
+  display: flex; flex-direction: column; opacity: 0; transform: translateY(16px) scale(.9); }
+.told .view-side { opacity: 1; transform: none; }
+.view-side h3 { flex: none; padding: var(--s3) var(--s4) var(--s4); font-size: var(--open-title); }
+.view-info { flex: 0 1 auto; min-block-size: 0; padding: 0 var(--s4) var(--s4);
+  overflow-y: auto; overscroll-behavior: contain; display: grid; align-content: start; gap: var(--s3); }   /* the only part that may scroll */
+
+/* The view moves for 400ms both ways = MOVE_TIME in company.js. Opening: when the picture has grown 85% (TELL_AFTER), the description pops out.
+   Closing: the description folds in first (240ms = FOLD_TIME), then the view goes back to the star. */
+@media (prefers-reduced-motion: no-preference) {
+  .job-view, .view-shot { transition: 400ms cubic-bezier(.4, 0, .2, 1);
+    transition-property: top, left, width, height, background-color, border-color, box-shadow, opacity; }
+  .job-view::backdrop { transition: background-color 400ms cubic-bezier(.4, 0, .2, 1); }
+  .view-side { transition: opacity 80ms linear, transform 0s 80ms; }
+  .told .view-side { transition: opacity 160ms linear, transform 300ms cubic-bezier(.34, 1.4, .64, 1); }
+  .job-view.told { transition-duration: 320ms; transition-timing-function: cubic-bezier(0, 0, .2, 1); }   /* starts moving at once, so there is no stop in between */
+  .job-view.shown.closing { transition-duration: 240ms; }
+}
 .nowrap { white-space: nowrap; }
 
 .about p + p { margin-top: calc(var(--slide-gap) + var(--s4)); }
@@ -220,6 +367,7 @@ p { margin: 0; max-inline-size: 65ch; }
 .contact { display: grid; gap: var(--s3); padding: 0; margin: 0; margin-block-start: var(--slide-gap); list-style: none; max-inline-size: 560px; }
 .contact li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); align-items: center;
   min-block-size: 56px; padding: var(--s3) var(--s5); border-radius: var(--r-m); background: var(--surface-lowest); border: 1px solid var(--soft-edge); }
+@media (max-width: 389px) { .contact li { flex-direction: column; align-items: flex-start; gap: 0; } }   /* both rows the same */
 .contact .k { font: 500 14px/20px var(--font); color: var(--on-surface-variant); }
 .contact a { display: inline-block; padding-block: 8px; }
 .foot { margin-top: calc(var(--slide-gap) + var(--s6)); display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); justify-content: space-between; color: var(--on-surface-variant); font-size: 14px; line-height: 20px; }
@@ -237,6 +385,7 @@ html:not(.js) .ctrl { display: none; }
 .dots a::before { content: ""; inline-size: 10px; block-size: 10px; border-radius: var(--r-full); border: 2px solid var(--on-surface-variant); background: transparent; }
 .dots a[aria-current="true"]::before { background: var(--primary); border-color: var(--primary); inline-size: 22px; }
 .dots a:hover { background: color-mix(in srgb, var(--on-surface) 6%, transparent); }
+@media not all and (hover: hover) and (pointer: fine) and (min-width: 900px) { .ctrl { left: 50%; transform: translateX(-50%); } }   /* small: in the middle */
 @media (max-width: 479px) { .dots a { inline-size: 40px; block-size: 40px; } }
 
 /* Glass only on floating parts (theme button), solid fallback above. */
